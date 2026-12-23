@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "akshats.ai - Personal Intelligence Workspace",
+  "short_name": "akshats.ai",
+  "description": "Your personal assistant for homework, coding, learning, creativity and productivity.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090d1a",
+  "theme_color": "#6366f1",
+  "lang": "en-IN",
+  "categories": [
+    "education",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
