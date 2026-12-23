@@ -1,0 +1,2821 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d1a">
+<title>akshats.ai | Your Personal Intelligence Workspace</title>
+
+<style>
+:root {
+    --bg: #090d1a;
+    --card: #151b2e;
+    --text: #f1f5f9;
+    --muted: #a5afc5;
+    --accent: #6366f1;
+    --border: #303951;
+    --radius: 18px;
+    --font: 'Segoe UI', sans-serif;
+    --size: 15px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    background: var(--bg);
+    font-family: var(--font);
+    font-size: var(--size);
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+    border-radius: var(--radius);
+    padding: 11px 17px;
+    background: var(--accent);
+    color: white;
+    transition: .2s;
+}
+
+button:hover {
+    filter: brightness(1.15);
+}
+
+button.secondary {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+button.danger {
+    background: #b91c1c;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: 7px 0 12px;
+    outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+input[type="color"] {
+    height: 45px;
+    padding: 4px;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    width: auto;
+}
+
+input[type="range"] {
+    accent-color: var(--accent);
+}
+
+a {
+    color: var(--text);
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 5%;
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    cursor: pointer;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 235px minmax(0,1fr);
+    min-height: 90vh;
+}
+
+aside {
+    background: var(--card);
+    border-right: 1px solid var(--border);
+    padding: 20px 12px;
+}
+
+aside button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 5px 0;
+    background: transparent;
+    color: var(--text);
+}
+
+aside button:hover, aside button.active {
+    background: var(--accent);
+    color: white;
+}
+
+aside small {
+    color: var(--muted);
+    display: block;
+    margin: 22px 12px 8px;
+    letter-spacing: 1px;
+}
+
+main {
+    padding: 28px;
+    width: 100%;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.hero {
+    background: linear-gradient(135deg,var(--accent),#312e81);
+    padding: 35px;
+    border-radius: calc(var(--radius) + 8px);
+    color: white;
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-size: clamp(28px,5vw,48px);
+    margin: 12px 0;
+}
+
+.hero p {
+    line-height: 1.7;
+}
+
+.hero button {
+    background: white;
+    color: #222;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 16px;
+}
+
+.tile {
+    text-align: left;
+    padding: 23px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.tile:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.tile .emoji {
+    font-size: 32px;
+}
+
+.tile h3 {
+    margin: 12px 0 8px;
+}
+
+.tile p, .muted {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.page {
+    display: none;
+    animation: appear .25s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.no-animation * {
+    animation: none !important;
+    transition: none !important;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.result {
+    padding: 18px;
+    border-radius: var(--radius);
+    background: var(--bg);
+    margin-top: 15px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+#chat {
+    height: 390px;
+    overflow-y: auto;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.message {
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin: 12px 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+.message.user {
+    background: var(--accent);
+    color: white;
+    margin-left: 12%;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.task span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.done {
+    text-decoration: line-through;
+    opacity: .5;
+}
+
+.progress {
+    height: 10px;
+    border-radius: 20px;
+    background: var(--bg);
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.progress div {
+    height: 100%;
+    background: var(--accent);
+    transition: .3s;
+}
+
+pre {
+    background: #080d18;
+    color: #a5f3fc;
+    padding: 18px;
+    border-radius: var(--radius);
+    overflow-x: auto;
+    line-height: 1.6;
+}
+
+iframe {
+    width: 100%;
+    min-height: 250px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: white;
+}
+
+.theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(110px,1fr));
+    gap: 12px;
+}
+
+.theme-card {
+    border: 1px solid #8886;
+    padding: 20px 8px;
+    min-height: 85px;
+}
+
+.swatch {
+    width: 38px;
+    height: 38px;
+    border: 2px solid #ffffff66;
+    border-radius: 50%;
+    padding: 0;
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+    gap: 16px;
+}
+
+.stat {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+#timerDisplay {
+    font-size: clamp(60px,12vw,100px);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    margin: 25px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+}
+
+#menuButton {
+    display: none;
+}
+
+@media(max-width:760px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    aside {
+        display: none;
+    }
+
+    aside.open {
+        display: block;
+    }
+
+    #menuButton {
+        display: inline-block;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    header {
+        padding: 12px;
+    }
+
+    .hero {
+        padding: 24px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+    }
+
+    .tile {
+        padding: 16px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="row">
+        <button id="menuButton" onclick="toggleMenu()">☰</button>
+        <div class="logo" onclick="go('dashboard')">
+            ✦ akshats<span>.ai</span>
+        </div>
+    </div>
+
+    <div class="row">
+        <button class="secondary" onclick="go('themes')">🎨</button>
+        <button class="secondary" onclick="go('settings')">⚙️</button>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside id="sidebar">
+    <small>WORKSPACE</small>
+
+    <button onclick="go('dashboard')">🏠 Dashboard</button>
+    <button onclick="go('assistant')">🤖 Assistant</button>
+    <button onclick="go('homework')">📚 Homework Helper</button>
+
+    <small>LEARNING</small>
+
+    <button onclick="go('coding')">💻 Coding Academy</button>
+    <button onclick="go('playground')">🧑‍💻 Code Playground</button>
+    <button onclick="go('explore')">🌍 Explore Topics</button>
+    <button onclick="go('cyber')">🛡️ Cybersecurity</button>
+    <button onclick="go('writing')">✍️ Writing Studio</button>
+    <button onclick="go('quiz')">🏆 Quiz Zone</button>
+
+    <small>PRODUCTIVITY</small>
+
+    <button onclick="go('calculator')">🧮 Calculator</button>
+    <button onclick="go('notes')">📝 Smart Notes</button>
+    <button onclick="go('tasks')">🎯 Study Planner</button>
+    <button onclick="go('timer')">⏱️ Focus Timer</button>
+
+    <small>PERSONALIZATION</small>
+
+    <button onclick="go('themes')">🎨 Theme Studio</button>
+    <button onclick="go('settings')">⚙️ Settings</button>
+    <button onclick="go('help')">❔ Help & About</button>
+</aside>
+
+<main>
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+
+    <div class="hero">
+        <small>YOUR PERSONAL INTELLIGENCE WORKSPACE</small>
+
+        <h1>Hello, <span id="welcomeName">Akshat</span>! 👋</h1>
+
+        <p id="todayDate"></p>
+
+        <p>Learn something new, understand your homework,
+        build amazing projects and explore your curiosity.</p>
+
+        <button onclick="go('assistant')">Ask a Question →</button>
+    </div>
+
+    <div class="grid">
+        <div class="panel">
+            <div class="muted">Tasks completed</div>
+            <div class="stat" id="dashTasks">0</div>
+        </div>
+
+        <div class="panel">
+            <div class="muted">Questions asked</div>
+            <div class="stat" id="dashQuestions">0</div>
+        </div>
+
+        <div class="panel">
+            <div class="muted">Correct quiz answers</div>
+            <div class="stat" id="dashScore">0</div>
+        </div>
+    </div>
+
+    <h2>Your Learning Universe</h2>
+
+    <input id="toolSearch" placeholder="🔍 Find a tool..."
+           oninput="filterTools()">
+
+    <div class="grid" id="toolGrid"></div>
+
+    <div class="panel" style="margin-top:24px">
+        <h3>💡 Learning Tip</h3>
+        <p id="dailyTip"></p>
+    </div>
+
+</section>
+
+<!-- ASSISTANT -->
+
+<section class="page" id="assistant">
+
+    <div class="panel">
+
+        <h2>🤖 akshats.ai Assistant</h2>
+
+        <p class="muted">
+            Offline knowledge assistant. For unrestricted AI questions,
+            use the online assistant option.
+        </p>
+
+        <div class="row">
+            <button class="secondary" onclick="quickAsk('Explain gravity')">Gravity</button>
+            <button class="secondary" onclick="quickAsk('What is HTML?')">HTML</button>
+            <button class="secondary" onclick="quickAsk('Explain fractions')">Fractions</button>
+            <button class="secondary" onclick="quickAsk('What is DNS?')">DNS</button>
+        </div>
+
+        <div id="chat"></div>
+
+        <textarea id="chatInput"
+            placeholder="Ask about homework, coding, science, technology or anything..."
+            style="min-height:75px"></textarea>
+
+        <div class="row">
+            <button onclick="sendMessage()">Send ➤</button>
+            <button class="secondary" onclick="askOnline(document.getElementById('chatInput').value || lastQuestion)">
+                Ask Online AI ↗
+            </button>
+            <button class="secondary" onclick="clearChat()">Clear Chat</button>
+        </div>
+
+        <p id="onlineStatus" class="muted"></p>
+
+    </div>
+
+</section>
+
+<!-- HOMEWORK -->
+
+<section class="page" id="homework">
+
+    <div class="panel">
+
+        <h2>📚 Homework Helper</h2>
+
+        <label>Choose your class</label>
+
+        <select id="grade">
+            <option>Class 1</option>
+            <option>Class 2</option>
+            <option>Class 3</option>
+            <option>Class 4</option>
+            <option>Class 5</option>
+            <option selected>Class 6</option>
+            <option>Class 7</option>
+            <option>Class 8</option>
+            <option>Class 9</option>
+            <option>Class 10</option>
+            <option>Class 11</option>
+            <option>Class 12</option>
+            <option>Other</option>
+        </select>
+
+        <label>Subject</label>
+
+        <select id="subject">
+            <option>Mathematics</option>
+            <option>Science</option>
+            <option>English</option>
+            <option>Hindi</option>
+            <option>Sanskrit</option>
+            <option>Social Science</option>
+            <option>History</option>
+            <option>Geography</option>
+            <option>Civics</option>
+            <option>Computer Science</option>
+            <option>General Knowledge</option>
+            <option>Other</option>
+        </select>
+
+        <label>Answer preference</label>
+
+        <select id="answerStyle">
+            <option>Simple explanation</option>
+            <option>Step-by-step explanation</option>
+            <option>Short answer</option>
+            <option>Detailed answer</option>
+            <option>Revision notes</option>
+            <option>Practice questions</option>
+        </select>
+
+        <label>Language</label>
+
+        <select id="answerLanguage">
+            <option>English</option>
+            <option>Hindi</option>
+            <option>Hinglish</option>
+        </select>
+
+        <textarea id="homeQuestion"
+            placeholder="Type your homework question here..."></textarea>
+
+        <div class="row">
+            <button onclick="homeworkHelp()">Offline Help</button>
+            <button onclick="onlineHomework()">Get Online AI Help ↗</button>
+            <button class="secondary" onclick="copyText($('homeResult').textContent)">Copy Answer</button>
+        </div>
+
+        <div class="result" id="homeResult">Your answer will appear here.</div>
+
+    </div>
+
+</section>
+
+<!-- CODING ACADEMY -->
+
+<section class="page" id="coding">
+
+    <div class="panel">
+
+        <h2>💻 Coding Academy</h2>
+
+        <p class="muted">
+            Learn programming languages, web development,
+            databases and computer science.
+        </p>
+
+        <label>Programming language</label>
+
+        <select id="codingLanguage" onchange="loadLessons()">
+            <option>HTML</option>
+            <option>CSS</option>
+            <option>JavaScript</option>
+            <option>Python</option>
+            <option>C</option>
+            <option>C++</option>
+            <option>Java</option>
+            <option>SQL</option>
+            <option>Git</option>
+        </select>
+
+        <label>Lesson</label>
+
+        <select id="codingLesson" onchange="showLesson()"></select>
+
+        <div class="result" id="lessonText"></div>
+
+        <h3>Example Code</h3>
+
+        <pre id="lessonCode"></pre>
+
+        <div class="row">
+            <button onclick="copyText($('lessonCode').textContent)">Copy Code</button>
+            <button class="secondary" onclick="go('playground')">HTML Playground</button>
+            <button onclick="onlineCoding()">Learn More with AI ↗</button>
+        </div>
+
+        <h3>Practice Challenge</h3>
+
+        <div class="result" id="lessonChallenge"></div>
+
+        <h3>Ask a Coding Question</h3>
+
+        <textarea id="codingQuestion"
+            placeholder="Ask for debugging, explanations or project ideas..."></textarea>
+
+        <button onclick="askOnline('Teach me this coding topic step by step with examples: '+$('codingQuestion').value)">
+            Get Coding Help ↗
+        </button>
+
+    </div>
+
+</section>
+
+<!-- CODE PLAYGROUND -->
+
+<section class="page" id="playground">
+
+    <div class="panel">
+
+        <h2>🧑‍💻 HTML Code Playground</h2>
+
+        <p class="muted">
+            Write HTML, CSS and JavaScript together.
+            Your code runs in an isolated preview frame.
+        </p>
+
+        <textarea id="editor" spellcheck="false"
+            style="font-family:monospace;min-height:300px"></textarea>
+
+        <div class="row">
+            <button onclick="runCode()">▶ Run Code</button>
+            <button class="secondary" onclick="saveCode()">Save Code</button>
+            <button class="secondary" onclick="copyText($('editor').value)">Copy Code</button>
+            <button class="secondary" onclick="downloadCode()">Download HTML</button>
+            <button class="secondary" onclick="resetEditor()">Reset</button>
+        </div>
+
+        <h3>Live Preview</h3>
+
+        <iframe id="preview" sandbox="allow-scripts" title="Code preview"></iframe>
+
+    </div>
+
+</section>
+
+<!-- EXPLORE -->
+
+<section class="page" id="explore">
+
+    <div class="panel">
+
+        <h2>🌍 Explore Knowledge</h2>
+
+        <p class="muted">Discover different subjects and learning topics.</p>
+
+        <input id="topicSearch" placeholder="Search knowledge topics..."
+               oninput="renderTopics()">
+
+        <select id="topicCategory" onchange="renderTopics()">
+            <option>All</option>
+            <option>Science</option>
+            <option>Mathematics</option>
+            <option>Technology</option>
+            <option>English</option>
+            <option>Social Science</option>
+            <option>General Knowledge</option>
+        </select>
+
+        <div class="grid" id="topicGrid"></div>
+
+        <div class="result" id="topicResult">Select a topic to learn.</div>
+
+        <h3>Explore any other topic</h3>
+
+        <input id="customTopic" placeholder="Example: Artificial intelligence, astronomy...">
+
+        <button onclick="askOnline('Teach me about '+$('customTopic').value+' from beginner level with examples and a short quiz.')">
+            Explore with AI ↗
+        </button>
+
+    </div>
+
+</section>
+
+<!-- CYBERSECURITY -->
+
+<section class="page" id="cyber">
+
+    <div class="panel">
+
+        <h2>🛡️ Cybersecurity Academy</h2>
+
+        <p class="muted">
+            Learn computers, networking and responsible digital security.
+        </p>
+
+        <select id="cyberTopic" onchange="showCyber()"></select>
+
+        <div class="result" id="cyberResult"></div>
+
+        <h3>Safe Practical Activity</h3>
+
+        <div class="result" id="cyberTask"></div>
+
+        <button onclick="askOnline('Teach me beginner defensive cybersecurity about '+$('cyberTopic').value+' with safe exercises on my own computer.')">
+            Learn More ↗
+        </button>
+
+        <p class="muted">
+            Always practice on your own devices or authorized learning labs.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- WRITING -->
+
+<section class="page" id="writing">
+
+    <div class="panel">
+
+        <h2>✍️ Writing Studio</h2>
+
+        <select id="writingType">
+            <option>Essay</option>
+            <option>Story</option>
+            <option>Application</option>
+            <option>Formal Letter</option>
+            <option>Informal Letter</option>
+            <option>Notice</option>
+            <option>Speech</option>
+            <option>Paragraph</option>
+            <option>Poem</option>
+            <option>Article</option>
+            <option>Email</option>
+            <option>Summary</option>
+        </select>
+
+        <input id="writingTopic" placeholder="Enter your topic">
+
+        <label>Word count</label>
+
+        <input type="number" id="wordCount" value="150" min="20" max="3000">
+
+        <label>Language</label>
+
+        <select id="writingLanguage">
+            <option>English</option>
+            <option>Hindi</option>
+            <option>Hinglish</option>
+            <option>Sanskrit</option>
+        </select>
+
+        <div class="row">
+            <button onclick="generateWriting()">Create Outline</button>
+            <button onclick="onlineWriting()">Generate with Online AI ↗</button>
+        </div>
+
+        <div class="result" id="writingResult"></div>
+
+        <button class="secondary" style="margin-top:12px"
+                onclick="copyText($('writingResult').textContent)">Copy</button>
+
+        <h3>Writing Analyzer</h3>
+
+        <textarea id="analyzeText" oninput="analyzeWriting()"
+            placeholder="Paste your writing here..."></textarea>
+
+        <div class="result" id="writingStats">
+            Words: 0 | Characters: 0
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CALCULATOR -->
+
+<section class="page" id="calculator">
+
+    <div class="panel">
+
+        <h2>🧮 Smart Calculator</h2>
+
+        <input type="number" id="num1" placeholder="First number">
+
+        <select id="operation">
+            <option value="+">Addition (+)</option>
+            <option value="-">Subtraction (-)</option>
+            <option value="*">Multiplication (×)</option>
+            <option value="/">Division (÷)</option>
+            <option value="%">Remainder</option>
+            <option value="power">Power</option>
+            <option value="sqrt">Square root of first number</option>
+            <option value="percent">First number percent of second number</option>
+            <option value="square">Square of first number</option>
+            <option value="cube">Cube of first number</option>
+        </select>
+
+        <input type="number" id="num2" placeholder="Second number, if required">
+
+        <button onclick="calculate()">Calculate</button>
+
+        <div class="result" id="mathResult"></div>
+
+        <h3>Maths Formula Library</h3>
+
+        <div class="result">
+Rectangle area = Length × Breadth
+Rectangle perimeter = 2 × (Length + Breadth)
+
+Square area = Side²
+Square perimeter = 4 × Side
+
+Triangle area = ½ × Base × Height
+
+Circle area = πr²
+Circle circumference = 2πr
+
+Speed = Distance ÷ Time
+Percentage = (Part ÷ Total) × 100
+
+Simple interest = (Principal × Rate × Time) ÷ 100
+        </div>
+
+    </div>
+
+</section>
+
+<!-- NOTES -->
+
+<section class="page" id="notes">
+
+    <div class="panel">
+
+        <h2>📝 Smart Notes</h2>
+
+        <input id="noteTitle" placeholder="Note title">
+
+        <textarea id="noteText" placeholder="Write your notes..."
+                  style="min-height:240px"></textarea>
+
+        <div class="row">
+            <button onclick="saveNote()">Save Note</button>
+            <button class="secondary" onclick="newNote()">New Note</button>
+            <button class="secondary" onclick="copyText($('noteText').value)">Copy</button>
+            <button class="secondary" onclick="downloadNotes()">Download Notes</button>
+        </div>
+
+        <p id="noteStatus" class="muted"></p>
+
+        <h3>Saved Notes</h3>
+
+        <div id="noteList"></div>
+
+    </div>
+
+</section>
+
+<!-- TASKS -->
+
+<section class="page" id="tasks">
+
+    <div class="panel">
+
+        <h2>🎯 Study Planner</h2>
+
+        <input id="taskInput" placeholder="Enter your task">
+
+        <label>Due date</label>
+
+        <input type="date" id="taskDate">
+
+        <select id="taskPriority">
+            <option>Normal</option>
+            <option>High</option>
+            <option>Low</option>
+        </select>
+
+        <button onclick="addTask()">+ Add Task</button>
+
+        <h3 id="taskProgress"></h3>
+
+        <div class="progress">
+            <div id="taskBar"></div>
+        </div>
+
+        <div id="taskList"></div>
+
+    </div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section class="page" id="quiz">
+
+    <div class="panel">
+
+        <h2>🏆 Quiz Zone</h2>
+
+        <select id="quizCategory" onchange="startQuiz()">
+            <option>All</option>
+            <option>Science</option>
+            <option>Mathematics</option>
+            <option>Technology</option>
+            <option>English</option>
+            <option>General Knowledge</option>
+        </select>
+
+        <p id="quizPosition" class="muted"></p>
+
+        <h3 id="quizQuestion"></h3>
+
+        <div id="quizOptions"></div>
+
+        <div class="result" id="quizFeedback">Choose your answer.</div>
+
+        <p id="quizScore"></p>
+
+        <div class="row">
+            <button onclick="nextQuiz()">Next Question →</button>
+            <button class="secondary" onclick="startQuiz()">Restart Quiz</button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TIMER -->
+
+<section class="page" id="timer">
+
+    <div class="panel">
+
+        <h2>⏱️ Focus Timer</h2>
+
+        <div class="row">
+            <button onclick="setMinutes(25)">25 min Focus</button>
+            <button onclick="setMinutes(5)">5 min Break</button>
+            <button onclick="setMinutes(50)">50 min Study</button>
+        </div>
+
+        <label>Custom minutes</label>
+
+        <input type="number" id="minutes" value="25" min="1" max="180"
+               onchange="resetTimer()">
+
+        <div id="timerDisplay">25:00</div>
+
+        <div class="row" style="justify-content:center">
+            <button onclick="startTimer()">▶ Start</button>
+            <button class="secondary" onclick="pauseTimer()">⏸ Pause</button>
+            <button class="secondary" onclick="resetTimer()">↻ Reset</button>
+        </div>
+
+        <p id="timerStatus" style="text-align:center" class="muted">Ready to focus!</p>
+
+    </div>
+
+</section>
+
+<!-- THEME STUDIO -->
+
+<section class="page" id="themes">
+
+    <div class="panel">
+
+        <h2>🎨 Theme Studio</h2>
+
+        <p class="muted">
+            Make akshats.ai look exactly the way you want.
+            Changes are applied instantly.
+        </p>
+
+        <h3>Preset Themes</h3>
+
+        <div class="theme-grid" id="themePresets"></div>
+
+        <h3>Accent Colour</h3>
+
+        <div class="row" id="accentSwatches"></div>
+
+        <h3>Custom Colours</h3>
+
+        <div class="settings-grid">
+
+            <div>
+                <label>Background</label>
+                <input type="color" id="bgColor"
+                    oninput="changeTheme('bg',this.value)">
+            </div>
+
+            <div>
+                <label>Cards</label>
+                <input type="color" id="cardColor"
+                    oninput="changeTheme('card',this.value)">
+            </div>
+
+            <div>
+                <label>Text</label>
+                <input type="color" id="textColor"
+                    oninput="changeTheme('text',this.value)">
+            </div>
+
+            <div>
+                <label>Accent</label>
+                <input type="color" id="accentColor"
+                    oninput="changeTheme('accent',this.value)">
+            </div>
+
+            <div>
+                <label>Secondary text</label>
+                <input type="color" id="mutedColor"
+                    oninput="changeTheme('muted',this.value)">
+            </div>
+
+            <div>
+                <label>Borders</label>
+                <input type="color" id="borderColor"
+                    oninput="changeTheme('border',this.value)">
+            </div>
+
+        </div>
+
+        <h3>Typography</h3>
+
+        <select id="fontStyle" onchange="changeTheme('font',this.value)">
+            <option value="Segoe UI, sans-serif">Modern</option>
+            <option value="Arial, sans-serif">Simple</option>
+            <option value="Georgia, serif">Classic</option>
+            <option value="Courier New, monospace">Coding</option>
+            <option value="Verdana, sans-serif">Readable</option>
+            <option value="Trebuchet MS, sans-serif">Creative</option>
+        </select>
+
+        <label>Font size: <span id="fontSizeLabel"></span></label>
+
+        <input type="range" id="fontSize" min="12" max="22"
+            oninput="changeTheme('size',Number(this.value))">
+
+        <label>Corner roundness: <span id="radiusLabel"></span></label>
+
+        <input type="range" id="cornerRadius" min="0" max="35"
+            oninput="changeTheme('radius',Number(this.value))">
+
+        <h3>Custom Background Image</h3>
+
+        <input type="file" id="backgroundFile" accept="image/*"
+               onchange="uploadBackground(event)">
+
+        <button class="secondary" onclick="changeTheme('image','')">
+            Remove Background
+        </button>
+
+        <h3>Animations</h3>
+
+        <label>
+            <input type="checkbox" id="animationToggle"
+                onchange="changeTheme('animations',this.checked)">
+            Enable interface animations
+        </label>
+
+        <h3>Live Preview</h3>
+
+        <div class="hero">
+            <h2>✦ akshats.ai</h2>
+            <p>Your theme is looking like this!</p>
+            <button>Preview Button</button>
+        </div>
+
+        <div class="row">
+            <button onclick="saveTheme()">Save Theme</button>
+            <button class="secondary" onclick="resetTheme()">Reset Default Theme</button>
+        </div>
+
+        <p id="themeStatus" class="muted"></p>
+
+    </div>
+
+</section>
+
+<!-- SETTINGS -->
+
+<section class="page" id="settings">
+
+    <div class="panel">
+
+        <h2>⚙️ Settings</h2>
+
+        <label>Your name</label>
+
+        <input id="profileName" placeholder="Your name">
+
+        <button onclick="saveProfile()">Save Profile</button>
+
+        <h3>Data Management</h3>
+
+        <p class="muted">
+            Your notes, tasks, theme, chat history and progress
+            are stored locally in this browser.
+        </p>
+
+        <div class="row">
+            <button onclick="exportData()">Export Backup</button>
+            <button class="secondary" onclick="$('importFile').click()">Import Backup</button>
+        </div>
+
+        <input type="file" id="importFile" accept=".json"
+               style="display:none" onchange="importData(event)">
+
+        <h3>Reset Workspace</h3>
+
+        <button class="danger" onclick="resetData()">Delete Local Workspace Data</button>
+
+        <p id="settingsStatus" class="muted"></p>
+
+    </div>
+
+</section>
+
+<!-- HELP -->
+
+<section class="page" id="help">
+
+    <div class="panel">
+
+        <h2>❔ Help & About</h2>
+
+        <h1>✦ akshats.ai</h1>
+
+        <p>Version 2.0.0</p>
+
+        <p>Your personal learning, coding, creativity and productivity workspace.</p>
+
+        <h3>How does the assistant work?</h3>
+
+        <p>The offline assistant uses a built-in knowledge library.
+        It does not generate unlimited AI answers.</p>
+
+        <h3>How can I ask about any topic?</h3>
+
+        <p>Use the Ask Online AI option. Your question is copied
+        when clipboard access is available, and ChatGPT opens in a new tab.
+        Paste your question there.</p>
+
+        <h3>Can I learn programming?</h3>
+
+        <p>Yes. Coding Academy contains beginner lessons and examples.
+        HTML, CSS and JavaScript can run in the playground.
+        Python, Java, C and C++ require their own execution environments.</p>
+
+        <h3>Useful Learning Resources</h3>
+
+        <div class="row">
+            <a href="https://www.khanacademy.org/" target="_blank" rel="noopener noreferrer">Khan Academy ↗</a>
+            <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">MDN Web Docs ↗</a>
+            <a href="https://www.w3schools.com/" target="_blank" rel="noopener noreferrer">W3Schools ↗</a>
+            <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer">Python ↗</a>
+            <a href="https://www.freecodecamp.org/" target="_blank" rel="noopener noreferrer">freeCodeCamp ↗</a>
+        </div>
+
+        <h3>Privacy</h3>
+
+        <p>No API key is required. The website does not have its own server.
+        Online resources have their own privacy policies.
+        Do not enter passwords or sensitive personal information.</p>
+
+        <h3>Created for Akshat</h3>
+
+        <p>Learn. Build. Create. Explore.</p>
+
+    </div>
+
+</section>
+
+<footer>
+    ✦ akshats.ai © 2026 · Personal Learning Workspace
+</footer>
+
+</main>
+</div>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const PREFIX = "akshatsAI_";
+
+function read(key, fallback) {
+    try {
+        return JSON.parse(localStorage.getItem(PREFIX + key)) ?? fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function store(key, value) {
+    try {
+        localStorage.setItem(PREFIX + key, JSON.stringify(value));
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+function notify(message) {
+    alert(message);
+}
+
+async function copyText(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+        notify("Copied successfully!");
+    } catch {
+        prompt("Copy this text manually:", text);
+    }
+}
+
+function askOnline(question) {
+    question = String(question || "").trim();
+
+    if (!question) {
+        notify("Enter your question first.");
+        return;
+    }
+
+    window.open("https://chatgpt.com/", "_blank", "noopener,noreferrer");
+
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(question).then(() => {
+            $("onlineStatus").textContent =
+                "Question copied. Paste it into ChatGPT.";
+            notify("Question copied! Paste it into ChatGPT.");
+        }).catch(() => {
+            prompt("Copy this question and paste into ChatGPT:", question);
+        });
+    } else {
+        prompt("Copy this question and paste into ChatGPT:", question);
+    }
+}
+
+function downloadFile(name, content, type) {
+    const blob = new Blob([content], {type});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// NAVIGATION
+
+function go(page) {
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
+
+    $(page).classList.add("active");
+
+    document.querySelectorAll("aside button").forEach(b => {
+        b.classList.toggle(
+            "active",
+            b.getAttribute("onclick") === "go('" + page + "')"
+        );
+    });
+
+    $("sidebar").classList.remove("open");
+    window.scrollTo(0,0);
+    updateDashboard();
+}
+
+function toggleMenu() {
+    $("sidebar").classList.toggle("open");
+}
+
+const tools = [
+    ["🤖","AI Assistant","Ask questions and learn new things","assistant"],
+    ["📚","Homework Helper","School subjects and assignments","homework"],
+    ["💻","Coding Academy","Learn programming languages","coding"],
+    ["🧑‍💻","Code Playground","Build and preview websites","playground"],
+    ["🌍","Explore Topics","Science, history and general knowledge","explore"],
+    ["🛡️","Cybersecurity","Computers, networking and digital safety","cyber"],
+    ["✍️","Writing Studio","Essays, letters and creative writing","writing"],
+    ["🧮","Calculator","Maths and formula library","calculator"],
+    ["📝","Smart Notes","Create and save personal notes","notes"],
+    ["🎯","Study Planner","Manage homework and daily tasks","tasks"],
+    ["🏆","Quiz Zone","Practice your knowledge","quiz"],
+    ["⏱️","Focus Timer","Productive study sessions","timer"],
+    ["🎨","Theme Studio","Customize your entire workspace","themes"],
+    ["⚙️","Settings","Profile and data management","settings"]
+];
+
+function filterTools() {
+    const search = $("toolSearch").value.toLowerCase();
+
+    $("toolGrid").replaceChildren();
+
+    tools.filter(t => t.join(" ").toLowerCase().includes(search))
+        .forEach(t => {
+            const button = document.createElement("button");
+            button.className = "tile";
+
+            const emoji = document.createElement("div");
+            emoji.className = "emoji";
+            emoji.textContent = t[0];
+
+            const title = document.createElement("h3");
+            title.textContent = t[1];
+
+            const desc = document.createElement("p");
+            desc.textContent = t[2];
+
+            button.append(emoji,title,desc);
+            button.onclick = () => go(t[3]);
+
+            $("toolGrid").appendChild(button);
+        });
+}
+
+const tips = [
+    "Understand the concept before memorizing the answer.",
+    "Practice coding by building small projects.",
+    "Take a short break after a focused study session.",
+    "Explain a topic in your own words to test your understanding.",
+    "Never share your passwords with anyone.",
+    "Mistakes are useful feedback when learning.",
+    "Revise yesterday's lesson before starting a new one."
+];
+
+$("todayDate").textContent = new Date().toLocaleDateString(
+    "en-IN",
+    {weekday:"long",day:"numeric",month:"long",year:"numeric"}
+);
+
+$("dailyTip").textContent = tips[new Date().getDay()];
+
+filterTools();
+
+// KNOWLEDGE LIBRARY
+
+const knowledge = [
+
+    ["Photosynthesis","Science",
+    "Photosynthesis is the process by which green plants use sunlight, water and carbon dioxide to produce glucose and oxygen."],
+
+    ["Gravity","Science",
+    "Gravity is the attractive force between objects with mass. Earth's gravity pulls objects towards its centre."],
+
+    ["Water Cycle","Science",
+    "The water cycle describes the movement of water through evaporation, condensation, precipitation and collection."],
+
+    ["Solar System","Science",
+    "The Solar System includes the Sun, eight planets, moons, asteroids, comets and other objects."],
+
+    ["Electricity","Science",
+    "Electricity involves electric charges. Electric current is the flow of electric charge."],
+
+    ["Magnetism","Science",
+    "Magnetism is a physical phenomenon associated with magnetic fields. Magnets have north and south poles."],
+
+    ["Human Body","Science",
+    "The human body contains organ systems such as the digestive, circulatory, respiratory and nervous systems."],
+
+    ["Respiration","Science",
+    "Cellular respiration releases usable energy from food. Aerobic respiration uses oxygen."],
+
+    ["Atom","Science",
+    "An atom is a basic unit of an element. It contains a nucleus and surrounding electrons."],
+
+    ["Matter","Science",
+    "Matter is anything that has mass and occupies space. Common states include solid, liquid and gas."],
+
+    ["Force","Science",
+    "A force is a push or pull that can change an object's motion or shape."],
+
+    ["Energy","Science",
+    "Energy is the capacity to do work. Forms include kinetic, potential, chemical, thermal and electrical energy."],
+
+    ["Fraction","Mathematics",
+    "A fraction represents a part of a whole. In 3/5, 3 is the numerator and 5 is the denominator."],
+
+    ["Percentage","Mathematics",
+    "A percentage expresses a quantity out of 100. Example: 25% = 25/100 = 1/4."],
+
+    ["Perimeter","Mathematics",
+    "Perimeter is the total length of a shape's boundary. Rectangle perimeter = 2 × (length + breadth)."],
+
+    ["Area","Mathematics",
+    "Area measures the surface covered by a shape. Rectangle area = length × breadth."],
+
+    ["Algebra","Mathematics",
+    "Algebra uses symbols and variables to represent numbers and mathematical relationships."],
+
+    ["Prime Number","Mathematics",
+    "A prime number is a whole number greater than 1 with exactly two positive factors: 1 and itself."],
+
+    ["Decimal","Mathematics",
+    "Decimals represent whole numbers and fractional parts using a decimal point."],
+
+    ["Computer","Technology",
+    "A computer is an electronic device that accepts input, processes data, stores information and produces output."],
+
+    ["CPU","Technology",
+    "CPU stands for Central Processing Unit. It executes instructions and performs calculations."],
+
+    ["RAM","Technology",
+    "RAM stands for Random Access Memory. It temporarily stores data used by running programs."],
+
+    ["SSD","Technology",
+    "SSD stands for Solid State Drive. It stores data using electronic memory without moving mechanical parts."],
+
+    ["Operating System","Technology",
+    "An operating system manages computer hardware, software and system resources. Examples include Windows, Linux and Android."],
+
+    ["Internet","Technology",
+    "The Internet is a global network of interconnected computer networks."],
+
+    ["DNS","Technology",
+    "DNS stands for Domain Name System. It translates domain names into records such as IP addresses."],
+
+    ["Artificial Intelligence","Technology",
+    "Artificial intelligence is a field of computing that develops systems capable of tasks such as learning, reasoning and language processing."],
+
+    ["HTML","Technology",
+    "HTML stands for HyperText Markup Language. It defines the structure and content of web pages."],
+
+    ["CSS","Technology",
+    "CSS stands for Cascading Style Sheets. It controls the appearance and layout of web pages."],
+
+    ["JavaScript","Technology",
+    "JavaScript is a programming language used to create interactive websites and other applications."],
+
+    ["Python","Technology",
+    "Python is a general-purpose programming language used in automation, AI, data science and web development."],
+
+    ["Cybersecurity","Technology",
+    "Cybersecurity protects computers, networks and information from unauthorized access, damage and attacks."],
+
+    ["Noun","English",
+    "A noun names a person, place, animal, thing or idea."],
+
+    ["Pronoun","English",
+    "A pronoun is a word used in place of a noun. Examples: he, she, it, they."],
+
+    ["Verb","English",
+    "A verb expresses an action or a state of being."],
+
+    ["Adjective","English",
+    "An adjective describes or modifies a noun or pronoun."],
+
+    ["Adverb","English",
+    "An adverb modifies a verb, adjective or another adverb."],
+
+    ["Democracy","Social Science",
+    "Democracy is a system of government in which people exercise power directly or through elected representatives."],
+
+    ["Harappan Civilization","Social Science",
+    "The Harappan Civilization was an ancient urban civilization of South Asia, known for planned cities, drainage systems and trade."],
+
+    ["Constitution","Social Science",
+    "A constitution establishes the fundamental principles and structure of a government and defines rights and responsibilities."],
+
+    ["Latitude","Social Science",
+    "Latitude measures angular distance north or south of the Equator."],
+
+    ["Longitude","Social Science",
+    "Longitude measures angular distance east or west of the Prime Meridian."],
+
+    ["Continent","General Knowledge",
+    "A commonly used model recognizes seven continents: Asia, Africa, North America, South America, Antarctica, Europe and Australia."],
+
+    ["Ocean","General Knowledge",
+    "The five commonly recognized oceans are Pacific, Atlantic, Indian, Southern and Arctic."],
+
+    ["Space","General Knowledge",
+    "Outer space is the region beyond Earth's atmosphere. It contains stars, planets, galaxies and other objects."],
+
+    ["Environment","General Knowledge",
+    "The environment includes the natural and human-made surroundings in which living organisms exist."]
+
+];
+
+function getAnswer(question) {
+    const q = question.toLowerCase().trim();
+
+    if (/^(hello|hi|hey)[!. ]*$/.test(q)) {
+        return "Hello! What would you like to learn today?";
+    }
+
+    const matches = knowledge.filter(item => {
+        const word = item[0].toLowerCase();
+        const escaped = word.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+        return new RegExp("\\b"+escaped+"s?\\b","i").test(q);
+    });
+
+    if (matches.length) {
+        return matches.slice(0,4).map(item =>
+            item[0] + "\n\n" + item[2]
+        ).join("\n\n----------------\n\n")
+        + "\n\nThis is a basic offline explanation. For detailed or specific questions, use Online AI Help.";
+    }
+
+    const math = q.match(/^(-?\d+(?:\.\d+)?)\s*([+\-*/×÷])\s*(-?\d+(?:\.\d+)?)\s*\??$/);
+
+    if (math) {
+        const a = Number(math[1]);
+        const b = Number(math[3]);
+        const op = math[2];
+
+        let result;
+
+        if(op === "+") result = a+b;
+        if(op === "-") result = a-b;
+        if(op === "*" || op === "×") result = a*b;
+        if(op === "/" || op === "÷") result = a/b;
+
+        return Number.isFinite(result)
+            ? "Answer: " + result
+            : "This calculation is undefined.";
+    }
+
+    return "I don't have a reliable offline answer for this question yet.\n\nUse Ask Online AI for detailed explanations, coding help, advanced topics and questions outside my built-in library.";
+}
+
+// ASSISTANT
+
+let chatHistory = read("chat",[
+    {role:"assistant",text:"Hello! I am your offline study assistant. Ask me about science, maths, computers, coding or general knowledge."}
+]);
+
+let lastQuestion = "";
+
+function renderChat() {
+    $("chat").replaceChildren();
+
+    chatHistory.forEach(message => {
+        const div = document.createElement("div");
+        div.className = "message" + (message.role === "user" ? " user" : "");
+        div.textContent = message.text;
+        $("chat").appendChild(div);
+    });
+
+    $("chat").scrollTop = $("chat").scrollHeight;
+}
+
+function sendMessage() {
+    const question = $("chatInput").value.trim();
+
+    if(!question) return;
+
+    lastQuestion = question;
+
+    chatHistory.push({role:"user",text:question});
+    chatHistory.push({role:"assistant",text:getAnswer(question)});
+
+    chatHistory = chatHistory.slice(-100);
+
+    $("chatInput").value = "";
+
+    store("chat",chatHistory);
+    store("questions",read("questions",0)+1);
+
+    renderChat();
+    updateDashboard();
+}
+
+function quickAsk(question) {
+    $("chatInput").value = question;
+    sendMessage();
+}
+
+function clearChat() {
+    if(!confirm("Clear your chat history?")) return;
+
+    chatHistory = [
+        {role:"assistant",text:"Hello! What would you like to learn?"}
+    ];
+
+    store("chat",chatHistory);
+    renderChat();
+}
+
+$("chatInput").addEventListener("keydown",event => {
+    if(event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
+    }
+});
+
+renderChat();
+
+// HOMEWORK
+
+function homeworkHelp() {
+    const question = $("homeQuestion").value.trim();
+
+    if(!question) {
+        $("homeResult").textContent = "Enter a homework question.";
+        return;
+    }
+
+    $("homeResult").textContent =
+        $("grade").value + " | " + $("subject").value +
+        "\n\n" + getAnswer(question) +
+        "\n\nOffline mode provides basic English explanations. Use Online AI Help for your selected language and answer style.";
+}
+
+function onlineHomework() {
+    const q = $("homeQuestion").value.trim();
+
+    if(!q) return notify("Enter your homework question.");
+
+    askOnline(
+        "Help me understand my homework. Class: " +
+        $("grade").value +
+        ". Subject: " + $("subject").value +
+        ". Answer style: " + $("answerStyle").value +
+        ". Language: " + $("answerLanguage").value +
+        ". Explain clearly at my class level and help me learn the concept. Question: " + q
+    );
+}
+
+// CODING LESSONS
+
+const lessons = {
+    HTML: [
+        ["Introduction","HTML defines the structure of a website.",
+        "<h1>Hello Akshat!</h1>\n<p>My first website.</p>",
+        "Create a heading and a paragraph about yourself."],
+
+        ["Links and Images","Links use the a element. Images use the img element.",
+        '<a href="https://example.com">Visit Website</a>\n<img src="photo.jpg" alt="My photo">',
+        "Create a link to your favourite educational website."],
+
+        ["Forms","Forms collect user input using input elements and buttons.",
+        '<form>\n  <label>Name <input type="text"></label>\n  <button type="submit">Submit</button>\n</form>',
+        "Create a form with name and email fields."]
+    ],
+
+    CSS: [
+        ["Introduction","CSS styles HTML elements.",
+        "body {\n  background: #111827;\n  color: white;\n}",
+        "Change a website's background and text colours."],
+
+        ["Flexbox","Flexbox arranges elements along a main axis.",
+        ".container {\n  display: flex;\n  justify-content: center;\n  gap: 20px;\n}",
+        "Arrange three cards in a row."],
+
+        ["Grid","CSS Grid creates rows and columns.",
+        ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 15px;\n}",
+        "Create a three-column dashboard."]
+    ],
+
+    JavaScript: [
+        ["Variables","Variables store values.",
+        'let name = "Akshat";\nconst age = 12;\nconsole.log(name);',
+        "Create variables for your name and favourite subject."],
+
+        ["Functions","Functions group reusable instructions.",
+        "function add(a,b) {\n  return a+b;\n}\nconsole.log(add(5,3));",
+        "Create a function that multiplies two numbers."],
+
+        ["Conditions","Conditions allow programs to make decisions.",
+        'let marks = 80;\nif (marks >= 40) {\n  console.log("Pass");\n} else {\n  console.log("Try again");\n}',
+        "Create a program that checks whether a number is positive."]
+    ],
+
+    Python: [
+        ["Introduction","Python is a general-purpose programming language.",
+        'print("Hello Akshat!")',
+        "Print your name and favourite hobby."],
+
+        ["Variables","Python variables store values.",
+        'name = "Akshat"\nnumber = 10\nprint(name, number)',
+        "Store two numbers and print their sum."],
+
+        ["Loops","Loops repeat instructions.",
+        "for i in range(1, 6):\n    print(i)",
+        "Print numbers from 1 to 20."],
+
+        ["Functions","Functions are defined using def.",
+        "def add(a, b):\n    return a + b\n\nprint(add(5, 7))",
+        "Write a function that calculates the area of a square."]
+    ],
+
+    C: [
+        ["Introduction","C is a general-purpose compiled programming language.",
+        '#include <stdio.h>\n\nint main(void) {\n    printf("Hello Akshat!");\n    return 0;\n}',
+        "Print your name using printf."]
+    ],
+
+    "C++": [
+        ["Introduction","C++ supports procedural, object-oriented and generic programming.",
+        '#include <iostream>\n\nint main() {\n    std::cout << "Hello Akshat!";\n    return 0;\n}',
+        "Print two different messages using cout."]
+    ],
+
+    Java: [
+        ["Introduction","Java is a general-purpose programming language commonly executed on the JVM.",
+        'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello Akshat!");\n    }\n}',
+        "Create a Java program that prints your favourite subject."]
+    ],
+
+    SQL: [
+        ["Introduction","SQL is used to work with relational databases.",
+        "SELECT * FROM students;",
+        "Write a query to select every record from a books table."],
+
+        ["Filtering","WHERE filters records using a condition.",
+        "SELECT * FROM students\nWHERE marks >= 80;",
+        "Select students who scored more than 90."]
+    ],
+
+    Git: [
+        ["Introduction","Git is a version control system that tracks changes to files.",
+        "git init\ngit add .\ngit commit -m \"First commit\"",
+        "Create a practice repository and commit a sample file."],
+
+        ["Status and History","Git status shows changes. Git log shows commit history.",
+        "git status\ngit log --oneline",
+        "Inspect the status and history of your practice repository."]
+    ]
+};
+
+function loadLessons() {
+    const language = $("codingLanguage").value;
+
+    $("codingLesson").replaceChildren();
+
+    lessons[language].forEach((lesson,index) => {
+        const option = document.createElement("option");
+        option.value = index;
+        option.textContent = lesson[0];
+        $("codingLesson").appendChild(option);
+    });
+
+    showLesson();
+}
+
+function showLesson() {
+    const lesson = lessons[$("codingLanguage").value][Number($("codingLesson").value)];
+
+    $("lessonText").textContent = lesson[1];
+    $("lessonCode").textContent = lesson[2];
+    $("lessonChallenge").textContent = lesson[3];
+}
+
+function onlineCoding() {
+    askOnline(
+        "Teach me " + $("codingLanguage").value +
+        ", topic: " + $("codingLesson").selectedOptions[0].textContent +
+        ". Start from beginner level with examples, exercises and a short quiz."
+    );
+}
+
+loadLessons();
+
+// PLAYGROUND
+
+const starterCode = `<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    background: #111827;
+    color: white;
+    text-align: center;
+    font-family: Arial;
+    padding: 40px;
+}
+button {
+    background: #6366f1;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+<h1>Hello Akshat!</h1>
+<p>Welcome to your first project.</p>
+<button onclick="this.textContent='Great work!'">
+Click Me
+</button>
+</body>
+</html>`;
+
+$("editor").value = read("editor",starterCode);
+
+function runCode() {
+    $("preview").srcdoc = $("editor").value;
+}
+
+function saveCode() {
+    notify(store("editor",$("editor").value)
+        ? "Code saved!"
+        : "Storage unavailable.");
+}
+
+function downloadCode() {
+    downloadFile("index.html",$("editor").value,"text/html");
+}
+
+function resetEditor() {
+    if(confirm("Reset the editor?")) {
+        $("editor").value = starterCode;
+        runCode();
+    }
+}
+
+runCode();
+
+// TOPIC EXPLORER
+
+function renderTopics() {
+    const query = $("topicSearch").value.toLowerCase();
+    const category = $("topicCategory").value;
+
+    $("topicGrid").replaceChildren();
+
+    knowledge.filter(item =>
+        (category === "All" || item[1] === category) &&
+        item.join(" ").toLowerCase().includes(query)
+    ).forEach(item => {
+        const button = document.createElement("button");
+        button.className = "tile";
+        button.textContent = item[0];
+
+        button.onclick = () => {
+            $("topicResult").textContent =
+                item[0] + "\n\n" + item[2];
+
+            $("customTopic").value = item[0];
+            $("topicResult").scrollIntoView({behavior:"smooth",block:"nearest"});
+        };
+
+        $("topicGrid").appendChild(button);
+    });
+}
+
+renderTopics();
+
+// CYBERSECURITY
+
+const cyberLessons = [
+    ["Computer Basics",
+    "Computers use hardware and software to process information.",
+    "Open Windows Settings > System > About and identify your processor and RAM."],
+
+    ["Operating Systems",
+    "Operating systems manage hardware, applications and system resources.",
+    "Press Windows + R, type winver and inspect your Windows version."],
+
+    ["Networking",
+    "Computer networks connect devices so they can communicate.",
+    "Run ipconfig in Command Prompt and identify your local network information. Do not share it publicly."],
+
+    ["DNS",
+    "DNS helps translate domain names into IP addresses and other records.",
+    "Run nslookup example.com and identify the returned address."],
+
+    ["Passwords",
+    "Strong unique passwords and multi-factor authentication help protect accounts.",
+    "Review whether your accounts have multi-factor authentication enabled."],
+
+    ["Phishing",
+    "Phishing attempts trick people into revealing information or performing unsafe actions.",
+    "Inspect a sample suspicious message without clicking its links."],
+
+    ["Firewalls",
+    "A firewall controls network traffic according to security rules.",
+    "Open Windows Security and check whether your firewall is enabled."],
+
+    ["Malware",
+    "Malware is software designed to harm systems or misuse information.",
+    "Open Windows Security and check your antivirus protection status."],
+
+    ["Software Updates",
+    "Updates can fix security vulnerabilities and software bugs.",
+    "Open Windows Update and check for pending updates."],
+
+    ["Backups",
+    "Backups help recover information after accidental loss or system damage.",
+    "Create a backup copy of a non-sensitive practice document."],
+
+    ["Encryption",
+    "Encryption transforms readable information into protected data using cryptographic algorithms and keys.",
+    "Check whether a familiar educational website uses HTTPS."]
+];
+
+cyberLessons.forEach((lesson,index) => {
+    const option = document.createElement("option");
+    option.value = lesson[0];
+    option.textContent = lesson[0];
+    $("cyberTopic").appendChild(option);
+});
+
+function showCyber() {
+    const lesson = cyberLessons.find(l => l[0] === $("cyberTopic").value);
+    $("cyberResult").textContent = lesson[1];
+    $("cyberTask").textContent = lesson[2];
+}
+
+showCyber();
+
+// WRITING
+
+function generateWriting() {
+    const topic = $("writingTopic").value.trim();
+    const type = $("writingType").value;
+
+    if(!topic) return notify("Enter a topic.");
+
+    const templates = {
+
+        Essay: `${topic}\n\nIntroduction: Introduce the topic.\n\nMain Body: Explain key points with examples.\n\nConclusion: Summarize your thoughts.`,
+
+        Story: `${topic}\n\nBeginning: Introduce characters and setting.\n\nMiddle: Develop a problem.\n\nEnding: Resolve the problem.\n\nMoral: What can readers learn?`,
+
+        Application: `To,\nThe Principal,\n[School Name]\n\nSubject: ${topic}\n\nRespected Sir/Madam,\n[Explain your request and reason.]\n\nThank you.\nYours obediently,\n${read("name","Akshat")}`,
+
+        "Formal Letter": `[Sender's Address]\n[Date]\n[Receiver's Address]\n\nSubject: ${topic}\n\nDear Sir/Madam,\n[State the purpose and details.]\n\nYours faithfully,\n${read("name","Akshat")}`,
+
+        "Informal Letter": `[Address]\n[Date]\n\nDear [Name],\n\nI hope you are doing well.\n[Write about ${topic}.]\n\nWith best wishes,\n${read("name","Akshat")}`,
+
+        Notice: `[School Name]\nNOTICE\n[Date]\n\n${topic}\n\nWhat: [Event]\nWhen: [Date and time]\nWhere: [Venue]\nWho: [Participants]\n\n[Name and designation]`,
+
+        Speech: `Good morning everyone!\n\nToday I would like to speak about ${topic}.\n\n[Introduce the topic.]\n[Explain your main points.]\n[Conclude with a message.]\n\nThank you!`,
+
+        Paragraph: `${topic}\n\nTopic sentence: Introduce the idea.\nSupporting sentences: Explain the idea.\nClosing sentence: Summarize it.`,
+
+        Poem: `${topic}\n\nChoose a mood.\nDescribe the topic using imagery.\nWrite short lines and experiment with rhythm.`,
+
+        Article: `${topic}\n\nBy ${read("name","Akshat")}\n\nIntroduction\nMain discussion\nExamples and evidence\nConclusion`,
+
+        Email: `Subject: ${topic}\n\nDear [Recipient],\n\n[Explain your purpose.]\n[Include relevant details.]\n\nRegards,\n${read("name","Akshat")}`,
+
+        Summary: `${topic}\n\nIdentify the central idea.\nSelect important supporting details.\nRemove unnecessary examples.\nRewrite the main points in your own words.`
+    };
+
+    $("writingResult").textContent =
+        templates[type] +
+        "\n\nThis is an English writing outline, not a fully generated answer.";
+}
+
+function onlineWriting() {
+    const topic = $("writingTopic").value.trim();
+
+    if(!topic) return notify("Enter a topic.");
+
+    askOnline(
+        "Help me write a " + $("writingType").value +
+        " about " + topic +
+        " in approximately " + $("wordCount").value +
+        " words, in " + $("writingLanguage").value +
+        ". Use clear, age-appropriate language."
+    );
+}
+
+function analyzeWriting() {
+    const text = $("analyzeText").value;
+    const trimmed = text.trim();
+
+    const words = trimmed ? trimmed.split(/\s+/).length : 0;
+    const paragraphs = trimmed ? trimmed.split(/\n\s*\n/).length : 0;
+
+    $("writingStats").textContent =
+        "Words: " + words +
+        " | Characters: " + text.length +
+        " | Paragraphs: " + paragraphs +
+        " | Estimated reading time: " +
+        Math.ceil(words/200) + " minute(s)";
+}
+
+// CALCULATOR
+
+function calculate() {
+    const op = $("operation").value;
+    const unary = ["sqrt","square","cube"].includes(op);
+
+    if(!$("num1").value || (!unary && !$("num2").value)) {
+        $("mathResult").textContent = "Enter the required numbers.";
+        return;
+    }
+
+    const a = Number($("num1").value);
+    const b = Number($("num2").value);
+
+    let result;
+    let expression;
+
+    switch(op) {
+        case "+":
+            result=a+b; expression=`${a} + ${b}`; break;
+        case "-":
+            result=a-b; expression=`${a} - ${b}`; break;
+        case "*":
+            result=a*b; expression=`${a} × ${b}`; break;
+        case "/":
+            result=a/b; expression=`${a} ÷ ${b}`; break;
+        case "%":
+            result=a%b; expression=`${a} remainder ${b}`; break;
+        case "power":
+            result=a**b; expression=`${a} ^ ${b}`; break;
+        case "sqrt":
+            result=Math.sqrt(a); expression=`√${a}`; break;
+        case "percent":
+            result=a*b/100; expression=`${a}% of ${b}`; break;
+        case "square":
+            result=a**2; expression=`${a}²`; break;
+        case "cube":
+            result=a**3; expression=`${a}³`; break;
+    }
+
+    $("mathResult").textContent = Number.isFinite(result)
+        ? expression + " = " + result
+        : "Undefined or outside the supported number range.";
+}
+
+// NOTES
+
+let notes = read("notes",[]);
+let currentNote = null;
+
+const draft = read("noteDraft",{title:"",text:"",id:null});
+
+$("noteTitle").value = draft.title || "";
+$("noteText").value = draft.text || "";
+currentNote = draft.id || null;
+
+function saveDraft() {
+    store("noteDraft",{
+        title:$("noteTitle").value,
+        text:$("noteText").value,
+        id:currentNote
+    });
+}
+
+$("noteTitle").addEventListener("input",saveDraft);
+$("noteText").addEventListener("input",saveDraft);
+
+function saveNote() {
+    const title = $("noteTitle").value.trim() || "Untitled Note";
+    const text = $("noteText").value;
+
+    if(!text.trim()) return notify("Write something first.");
+
+    const note = {
+        id:currentNote || Date.now(),
+        title,
+        text,
+        updated:new Date().toISOString()
+    };
+
+    const index = notes.findIndex(n => n.id === note.id);
+
+    if(index >= 0) notes[index] = note;
+    else notes.unshift(note);
+
+    currentNote = note.id;
+
+    $("noteStatus").textContent = store("notes",notes)
+        ? "Saved successfully!"
+        : "Unable to save to browser storage.";
+
+    saveDraft();
+    renderNotes();
+}
+
+function newNote() {
+    currentNote = null;
+    $("noteTitle").value = "";
+    $("noteText").value = "";
+    $("noteStatus").textContent = "";
+    saveDraft();
+}
+
+function renderNotes() {
+    $("noteList").replaceChildren();
+
+    notes.forEach(note => {
+        const row = document.createElement("div");
+        row.className = "task";
+
+        const title = document.createElement("span");
+        title.textContent = note.title;
+
+        const open = document.createElement("button");
+        open.textContent = "Open";
+        open.onclick = () => {
+            currentNote = note.id;
+            $("noteTitle").value = note.title;
+            $("noteText").value = note.text;
+            saveDraft();
+        };
+
+        const del = document.createElement("button");
+        del.className = "danger";
+        del.textContent = "Delete";
+        del.onclick = () => {
+            if(!confirm("Delete this note?")) return;
+            notes = notes.filter(n => n.id !== note.id);
+            store("notes",notes);
+            if(currentNote === note.id) newNote();
+            renderNotes();
+        };
+
+        row.append(title,open,del);
+        $("noteList").appendChild(row);
+    });
+}
+
+function downloadNotes() {
+    const content = notes.map(n =>
+        n.title + "\n" + n.text
+    ).join("\n\n----------------\n\n");
+
+    downloadFile("akshats-notes.txt",content,"text/plain");
+}
+
+renderNotes();
+
+// TASK PLANNER
+
+let tasks = read("tasks",[]);
+
+function addTask() {
+    const text = $("taskInput").value.trim();
+
+    if(!text) return notify("Enter a task.");
+
+    tasks.push({
+        text,
+        date:$("taskDate").value,
+        priority:$("taskPriority").value,
+        done:false
+    });
+
+    $("taskInput").value = "";
+    renderTasks();
+}
+
+function renderTasks() {
+    $("taskList").replaceChildren();
+
+    tasks.forEach((task,index) => {
+        const row = document.createElement("div");
+        row.className = "task";
+
+        const check = document.createElement("input");
+        check.type = "checkbox";
+        check.checked = task.done;
+
+        check.onchange = () => {
+            task.done = check.checked;
+            renderTasks();
+        };
+
+        const label = document.createElement("span");
+        label.textContent = task.text +
+            " | " + task.priority +
+            (task.date ? " | Due: "+task.date : "");
+
+        if(task.done) label.className = "done";
+
+        const del = document.createElement("button");
+        del.textContent = "Delete";
+        del.className = "secondary";
+
+        del.onclick = () => {
+            tasks.splice(index,1);
+            renderTasks();
+        };
+
+        row.append(check,label,del);
+        $("taskList").appendChild(row);
+    });
+
+    const done = tasks.filter(t => t.done).length;
+    const percent = tasks.length ? Math.round(done/tasks.length*100) : 0;
+
+    $("taskProgress").textContent =
+        done + "/" + tasks.length + " completed (" + percent + "%)";
+
+    $("taskBar").style.width = percent + "%";
+
+    store("tasks",tasks);
+    updateDashboard();
+}
+
+$("taskInput").addEventListener("keydown",e => {
+    if(e.key === "Enter") addTask();
+});
+
+// QUIZ
+
+const quizBank = [
+
+    ["Science","Which planet is called the Red Planet?",
+    ["Earth","Mars","Venus","Jupiter"],1],
+
+    ["Science","Which gas do plants absorb during photosynthesis?",
+    ["Oxygen","Helium","Carbon dioxide","Hydrogen"],2],
+
+    ["Science","What force pulls objects towards Earth?",
+    ["Magnetism","Friction","Gravity","Electricity"],2],
+
+    ["Science","Which organ pumps blood?",
+    ["Brain","Heart","Lungs","Stomach"],1],
+
+    ["Mathematics","What is 12 × 8?",
+    ["86","92","96","108"],2],
+
+    ["Mathematics","What is the area of a square with side 5 cm?",
+    ["10 cm²","20 cm²","25 cm²","15 cm²"],2],
+
+    ["Mathematics","Which number is prime?",
+    ["9","15","17","21"],2],
+
+    ["Mathematics","What is 50% of 200?",
+    ["50","100","150","200"],1],
+
+    ["Technology","What does CPU stand for?",
+    ["Central Processing Unit","Computer Power Unit","Control Program Utility","Central Personal Unit"],0],
+
+    ["Technology","Which language defines website structure?",
+    ["CSS","HTML","SQL","Python"],1],
+
+    ["Technology","Which storage device has no moving mechanical parts?",
+    ["HDD","SSD","DVD drive","Floppy drive"],1],
+
+    ["Technology","Which system translates domain names into IP addresses?",
+    ["USB","DNS","CPU","RAM"],1],
+
+    ["English","Which word is a noun?",
+    ["Quickly","Beautiful","School","Run"],2],
+
+    ["English","Which word is an adjective?",
+    ["Happiness","Beautiful","Slowly","Jump"],1],
+
+    ["English","What is the plural of child?",
+    ["Childs","Childes","Children","Childrens"],2],
+
+    ["General Knowledge","Which is the largest ocean?",
+    ["Atlantic","Indian","Pacific","Arctic"],2],
+
+    ["General Knowledge","What is Earth's natural satellite?",
+    ["Mars","Moon","Sun","Venus"],1],
+
+    ["General Knowledge","What is the capital of India?",
+    ["Mumbai","New Delhi","Kolkata","Chennai"],1]
+
+];
+
+let quizQuestions = [];
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function startQuiz() {
+    const category = $("quizCategory").value;
+
+    quizQuestions = quizBank.filter(q =>
+        category === "All" || q[0] === category
+    ).slice();
+
+    for(let i=quizQuestions.length-1;i>0;i--) {
+        const j = Math.floor(Math.random()*(i+1));
+        [quizQuestions[i],quizQuestions[j]] =
+        [quizQuestions[j],quizQuestions[i]];
+    }
+
+    quizIndex = 0;
+    quizScore = 0;
+    showQuiz();
+}
+
+function showQuiz() {
+    quizAnswered = false;
+
+    const question = quizQuestions[quizIndex];
+
+    $("quizPosition").textContent =
+        "Question " + (quizIndex+1) + " of " + quizQuestions.length;
+
+    $("quizQuestion").textContent = question[1];
+    $("quizOptions").replaceChildren();
+    $("quizFeedback").textContent = "Choose your answer.";
+
+    question[2].forEach((option,index) => {
+        const button = document.createElement("button");
+        button.textContent = option;
+        button.style.margin = "5px";
+
+        button.onclick = () => {
+            if(quizAnswered) return;
+
+            quizAnswered = true;
+
+            if(index === question[3]) {
+                quizScore++;
+                store("quizTotal",read("quizTotal",0)+1);
+                $("quizFeedback").textContent = "🎉 Correct answer!";
+            } else {
+                $("quizFeedback").textContent =
+                    "Correct answer: " + question[2][question[3]];
+            }
+
+            $("quizScore").textContent =
+                "Score: " + quizScore + "/" + quizQuestions.length;
+
+            updateDashboard();
+        };
+
+        $("quizOptions").appendChild(button);
+    });
+
+    $("quizScore").textContent =
+        "Score: " + quizScore + "/" + quizQuestions.length;
+}
+
+function nextQuiz() {
+    if(!quizAnswered) return notify("Choose an answer first.");
+
+    if(quizIndex+1 >= quizQuestions.length) {
+        notify("Quiz completed! Score: "+quizScore+"/"+quizQuestions.length);
+        startQuiz();
+        return;
+    }
+
+    quizIndex++;
+    showQuiz();
+}
+
+startQuiz();
+
+// FOCUS TIMER
+
+let seconds = 1500;
+let timer = null;
+let deadline = 0;
+
+function displayTimer() {
+    $("timerDisplay").textContent =
+        String(Math.floor(seconds/60)).padStart(2,"0") +
+        ":" + String(seconds%60).padStart(2,"0");
+}
+
+function setMinutes(value) {
+    $("minutes").value = value;
+    resetTimer();
+}
+
+function startTimer() {
+    if(timer !== null) return;
+    if(seconds <= 0) resetTimer();
+
+    deadline = Date.now()+seconds*1000;
+
+    $("timerStatus").textContent = "Focus session running...";
+
+    timer = setInterval(() => {
+        seconds = Math.max(0,Math.ceil((deadline-Date.now())/1000));
+
+        displayTimer();
+
+        if(seconds === 0) {
+            clearInterval(timer);
+            timer = null;
+            $("timerStatus").textContent = "Session complete! 🎉";
+            notify("Time is up! Great work.");
+        }
+    },250);
+}
+
+function pauseTimer() {
+    if(timer !== null) {
+        seconds = Math.max(0,Math.ceil((deadline-Date.now())/1000));
+    }
+
+    clearInterval(timer);
+    timer = null;
+    displayTimer();
+    $("timerStatus").textContent = "Paused";
+}
+
+function resetTimer() {
+    pauseTimer();
+
+    const minutes = Math.min(180,Math.max(1,Number($("minutes").value)||25));
+
+    $("minutes").value = minutes;
+    seconds = Math.round(minutes*60);
+
+    displayTimer();
+    $("timerStatus").textContent = "Ready to focus!";
+}
+
+// THEME STUDIO
+
+const defaultTheme = {
+    bg:"#090d1a",
+    card:"#151b2e",
+    text:"#f1f5f9",
+    muted:"#a5afc5",
+    accent:"#6366f1",
+    border:"#303951",
+    radius:18,
+    size:15,
+    font:"Segoe UI, sans-serif",
+    animations:true,
+    image:""
+};
+
+const presets = {
+
+    Midnight:{},
+
+    Snow:{
+        bg:"#f1f5f9",card:"#ffffff",text:"#182033",
+        muted:"#475569",accent:"#4f46e5",border:"#dbe2ea"
+    },
+
+    Ocean:{
+        bg:"#082f49",card:"#164e63",text:"#ffffff",
+        muted:"#bae6fd",accent:"#0284c7",border:"#0e7490"
+    },
+
+    Forest:{
+        bg:"#052e16",card:"#14532d",text:"#f0fdf4",
+        muted:"#bbf7d0",accent:"#15803d",border:"#166534"
+    },
+
+    Lavender:{
+        bg:"#eee8ff",card:"#ffffff",text:"#39265d",
+        muted:"#66578b",accent:"#7c3aed",border:"#d8b4fe"
+    },
+
+    AMOLED:{
+        bg:"#000000",card:"#151515",text:"#ffffff",
+        muted:"#b3b3b3",accent:"#6366f1",border:"#333333"
+    },
+
+    Sunset:{
+        bg:"#431407",card:"#7c2d12",text:"#fff7ed",
+        muted:"#fed7aa",accent:"#c2410c",border:"#9a3412"
+    },
+
+    Rose:{
+        bg:"#fff1f2",card:"#ffffff",text:"#881337",
+        muted:"#9f1239",accent:"#be185d",border:"#fecdd3"
+    },
+
+    Cyber:{
+        bg:"#020617",card:"#0f172a",text:"#ecfeff",
+        muted:"#94a3b8",accent:"#0e7490",border:"#155e75"
+    },
+
+    Vintage:{
+        bg:"#eee4d2",card:"#faf5e9",text:"#44382a",
+        muted:"#6b5b45",accent:"#78734d",border:"#d6c8ad"
+    }
+};
+
+let theme = {...defaultTheme,...read("theme",{})};
+
+function applyTheme() {
+    const root = document.documentElement.style;
+
+    ["bg","card","text","muted","accent","border"].forEach(key => {
+        root.setProperty("--"+key,theme[key]);
+    });
+
+    root.setProperty("--radius",theme.radius+"px");
+    root.setProperty("--size",theme.size+"px");
+    root.setProperty("--font",theme.font);
+
+    document.body.classList.toggle("no-animation",!theme.animations);
+
+    document.body.style.backgroundImage = theme.image
+        ? `linear-gradient(${theme.bg}bb,${theme.bg}bb),url("${theme.image}")`
+        : "none";
+
+    ["bg","card","text","accent","muted","border"].forEach(key => {
+        $(key+"Color").value = theme[key];
+    });
+
+    $("fontStyle").value = theme.font;
+    $("fontSize").value = theme.size;
+    $("cornerRadius").value = theme.radius;
+    $("fontSizeLabel").textContent = theme.size+"px";
+    $("radiusLabel").textContent = theme.radius+"px";
+    $("animationToggle").checked = theme.animations;
+}
+
+function changeTheme(key,value) {
+    theme[key] = value;
+    applyTheme();
+
+    $("themeStatus").textContent = store("theme",theme)
+        ? "Theme automatically saved."
+        : "Theme applied, but browser storage is unavailable.";
+}
+
+function selectTheme(name) {
+    theme = {...defaultTheme,...presets[name]};
+    applyTheme();
+    saveTheme();
+}
+
+function saveTheme() {
+    $("themeStatus").textContent = store("theme",theme)
+        ? "Your custom theme is saved!"
+        : "Unable to save theme.";
+}
+
+function resetTheme() {
+    theme = {...defaultTheme};
+    applyTheme();
+    saveTheme();
+}
+
+Object.entries(presets).forEach(([name,colors]) => {
+    const style = {...defaultTheme,...colors};
+
+    const button = document.createElement("button");
+    button.className = "theme-card";
+    button.textContent = name;
+    button.style.background = style.bg;
+    button.style.color = style.text;
+    button.style.borderBottom = "6px solid "+style.accent;
+
+    button.onclick = () => selectTheme(name);
+
+    $("themePresets").appendChild(button);
+});
+
+[
+    "#6366f1","#2563eb","#dc2626","#16a34a",
+    "#9333ea","#db2777","#0891b2","#ea580c",
+    "#475569","#a16207"
+].forEach(color => {
+    const button = document.createElement("button");
+    button.className = "swatch";
+    button.style.background = color;
+    button.title = color;
+    button.setAttribute("aria-label","Set accent to "+color);
+    button.onclick = () => changeTheme("accent",color);
+    $("accentSwatches").appendChild(button);
+});
+
+function uploadBackground(event) {
+    const file = event.target.files[0];
+
+    if(!file) return;
+
+    if(!file.type.startsWith("image/")) {
+        return notify("Select an image file.");
+    }
+
+    if(file.size > 1500000) {
+        return notify("Choose an image smaller than 1.5 MB.");
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => changeTheme("image",reader.result);
+    reader.readAsDataURL(file);
+}
+
+applyTheme();
+
+// PROFILE
+
+function saveProfile() {
+    const name = $("profileName").value.trim() || "Akshat";
+
+    store("name",name);
+
+    $("welcomeName").textContent = name;
+    $("settingsStatus").textContent = "Profile saved!";
+}
+
+$("profileName").value = read("name","Akshat");
+$("welcomeName").textContent = read("name","Akshat");
+
+// BACKUP
+
+const backupKeys = [
+    "name","theme","notes","noteDraft","tasks",
+    "chat","questions","quizTotal","editor"
+];
+
+function exportData() {
+    const data = {};
+
+    backupKeys.forEach(key => {
+        data[key] = read(key,null);
+    });
+
+    downloadFile(
+        "akshats-ai-backup.json",
+        JSON.stringify(data,null,2),
+        "application/json"
+    );
+}
+
+function importData(event) {
+    const file = event.target.files[0];
+
+    if(!file) return;
+
+    if(file.size > 5000000) {
+        return notify("Backup file is too large.");
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+        try {
+            const data = JSON.parse(reader.result);
+
+            if(!data || typeof data !== "object" || Array.isArray(data)) {
+                throw new Error("Invalid backup");
+            }
+
+            if(data.notes && (!Array.isArray(data.notes) ||
+                !data.notes.every(n => n && typeof n.title==="string" &&
+                    typeof n.text==="string"))) {
+                throw new Error("Invalid notes");
+            }
+
+            if(data.tasks && (!Array.isArray(data.tasks) ||
+                !data.tasks.every(t => t && typeof t.text==="string"))) {
+                throw new Error("Invalid tasks");
+            }
+
+            if(data.chat && (!Array.isArray(data.chat) ||
+                !data.chat.every(m => m && typeof m.text==="string"))) {
+                throw new Error("Invalid chat");
+            }
+
+            if(data.theme) {
+                const clean = {...defaultTheme};
+
+                ["bg","card","text","muted","accent","border"].forEach(k => {
+                    if(/^#[0-9a-f]{6}$/i.test(data.theme[k])) {
+                        clean[k] = data.theme[k];
+                    }
+                });
+
+                clean.radius = Math.max(0,Math.min(35,Number(data.theme.radius)||0));
+                clean.size = Math.max(12,Math.min(22,Number(data.theme.size)||15));
+                clean.animations = data.theme.animations !== false;
+
+                const fonts = Array.from($("fontStyle").options).map(o=>o.value);
+                if(fonts.includes(data.theme.font)) clean.font=data.theme.font;
+
+                if(typeof data.theme.image==="string" &&
+                    /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(data.theme.image)) {
+                    clean.image=data.theme.image;
+                }
+
+                data.theme=clean;
+            }
+
+            if(typeof data.name !== "string") delete data.name;
+            if(typeof data.editor !== "string") delete data.editor;
+
+            ["questions","quizTotal"].forEach(k=>{
+                if(!Number.isFinite(data[k]) || data[k]<0) delete data[k];
+            });
+
+            if(!confirm("Import this backup and replace matching local data?")) return;
+
+            let success = true;
+
+            backupKeys.forEach(key => {
+                if(data[key] !== null && data[key] !== undefined) {
+                    if(!store(key,data[key])) success = false;
+                }
+            });
+
+            if(!success) {
+                notify("Some data could not be imported because of browser storage limits.");
+            }
+
+            location.reload();
+
+        } catch {
+            notify("Invalid backup file.");
+        }
+    };
+
+    reader.readAsText(file);
+}
+
+function resetData() {
+    if(!confirm("Delete all akshats.ai notes, tasks, settings and progress from this browser?")) return;
+
+    try {
+        backupKeys.forEach(key => localStorage.removeItem(PREFIX+key));
+        location.reload();
+    } catch {
+        notify("Browser storage could not be accessed.");
+    }
+}
+
+// DASHBOARD STATISTICS
+
+function updateDashboard() {
+    $("dashTasks").textContent = read("tasks",[]).filter(t=>t.done).length;
+    $("dashQuestions").textContent = read("questions",0);
+    $("dashScore").textContent = read("quizTotal",0);
+}
+
+renderTasks();
+updateDashboard();
+
+</script>
+
+</body>
+</html>
