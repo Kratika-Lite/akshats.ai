@@ -1,4 +1,4 @@
-const CACHE_NAME = "akshats-ai-v3";
+const CACHE_NAME = "akshats-ai-v4";
 const APP_FILES = [
     "./",
     "./index.html",

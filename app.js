@@ -1457,8 +1457,8 @@ function profileBrand(name) {
         .replace(/[^\p{L}\p{N}\p{M}]+/gu,"");
     const base = Array.from(clean).slice(0,32).join("") || "akshat";
     const stem = base.endsWith("s") ? base : base + "s";
-    const first = Array.from(display.normalize("NFKC")).find(c => /[\p{L}\p{N}]/u.test(c)) || "A";
-    const initial = Array.from(first.toUpperCase())[0];
+    const first = Array.from(display.normalize("NFKC")).find(c => /[\p{L}\p{N}]/u.test(c)) || "a";
+    const initial = Array.from(first.toLowerCase())[0] + ".";
     return {display, stem, brand:stem+".ai", initial};
 }
 
@@ -1476,7 +1476,7 @@ function renderBranding(name) {
     document.title = brand + " | Your Personal Intelligence Workspace";
 
     // Personalize the browser favicon locally, without uploading the user's name.
-    // Only validated hex colors and a single alphanumeric character reach the SVG.
+    // Preserve the original square a. icon style using a safe lowercase initial and dot.
     const accent = /^#[0-9a-f]{6}$/i.test(theme.accent) ? theme.accent : defaultTheme.accent;
     const rgb = [1,3,5].map(i => parseInt(accent.slice(i,i+2),16)/255);
     const luminance = rgb.map(c => c <= .04045 ? c/12.92 : ((c+.055)/1.055)**2.4)
@@ -1484,8 +1484,8 @@ function renderBranding(name) {
     const foreground = luminance > .179 ? "#101010" : "#ffffff";
     document.documentElement.style.setProperty("--brand-icon-text",foreground);
     const icon = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">' +
-        '<rect width="64" height="64" rx="15" fill="'+accent+'"/>' +
-        '<text x="32" y="45" text-anchor="middle" font-family="system-ui,sans-serif" font-size="38" font-weight="800" fill="'+foreground+'">'+initial+'</text></svg>';
+        '<rect width="64" height="64" fill="'+accent+'"/>' +
+        '<text x="32" y="45" text-anchor="middle" font-family="system-ui,sans-serif" font-size="38" font-weight="800" letter-spacing="-1" fill="'+foreground+'">'+initial+'</text></svg>';
     $("brandFavicon").setAttribute("type","image/svg+xml");
     $("brandFavicon").setAttribute("href","data:image/svg+xml,"+encodeURIComponent(icon));
 }
