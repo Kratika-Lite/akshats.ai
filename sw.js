@@ -1,70 +1,50 @@
-const CACHE_NAME = "akshats-ai-v1";
-
+const CACHE_NAME = "akshats-ai-v2";
 const APP_FILES = [
     "./",
     "./index.html",
-    "./manifest.json"
+    "./app.js",
+    "./manifest.json",
+    "./icon-192.png",
+    "./icon-512.png"
 ];
+const SHELL_URLS = new Set(APP_FILES.map(path => new URL(path, self.registration.scope).href));
 
-// Install service worker
 self.addEventListener("install", event => {
-    event.waitUntil(
-        caches.open(CACHE_NAME)
-            .then(cache => cache.addAll(APP_FILES))
-            .then(() => self.skipWaiting())
-    );
+    event.waitUntil((async () => {
+        const cache = await caches.open(CACHE_NAME);
+        // Avoid installing a stale shell while updating an existing app.
+        await cache.addAll(APP_FILES.map(path => new Request(path, {cache:"reload"})));
+        await self.skipWaiting();
+    })());
 });
 
-// Remove old caches
 self.addEventListener("activate", event => {
-    event.waitUntil(
-        caches.keys().then(keys =>
-            Promise.all(
-                keys
-                    .filter(key =>
-                        key.startsWith("akshats-ai-") &&
-                        key !== CACHE_NAME
-                    )
-                    .map(key => caches.delete(key))
-            )
-        ).then(() => self.clients.claim())
-    );
+    event.waitUntil((async () => {
+        const keys = await caches.keys();
+        await Promise.all(keys.filter(key => key.startsWith("akshats-ai-") && key !== CACHE_NAME)
+            .map(key => caches.delete(key)));
+        await self.clients.claim();
+    })());
 });
 
-// Online and offline support
 self.addEventListener("fetch", event => {
     const request = event.request;
+    if (request.method !== "GET" || !request.url.startsWith(self.registration.scope)) return;
 
-    if (
-        request.method !== "GET" ||
-        new URL(request.url).origin !== self.location.origin
-    ) {
-        return;
-    }
+    // Only cache our public application shell, not arbitrary requests or user data.
+    const isShell = SHELL_URLS.has(request.url);
+    if (!isShell && request.mode !== "navigate") return;
 
-    event.respondWith(
-        fetch(request)
-            .then(response => {
-                if (response.ok) {
-                    const copy = response.clone();
-
-                    caches.open(CACHE_NAME)
-                        .then(cache => cache.put(request, copy));
-                }
-
-                return response;
-            })
-            .catch(async () => {
-                const cached = await caches.match(request);
-
-                if (cached) return cached;
-
-                if (request.mode === "navigate") {
-                    return await caches.match("./index.html")
-                        || Response.error();
-                }
-
-                return Response.error();
-            })
-    );
+    event.respondWith((async () => {
+        const cache = await caches.open(CACHE_NAME);
+        try {
+            const response = await fetch(request);
+            if (response.ok && isShell) await cache.put(request, response.clone()).catch(() => {});
+            return response;
+        } catch {
+            return (isShell && await cache.match(request))
+                || (request.mode === "navigate" && await cache.match("./index.html"))
+                || Response.error();
+        }
+    })());
 });
