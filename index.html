@@ -136,12 +136,14 @@ header {
     width: 34px;
     height: 34px;
     flex: 0 0 34px;
-    border-radius: 10px;
+    border-radius: 0;
     background: var(--accent);
     color: var(--brand-icon-text, #fff);
+    font-family: system-ui, sans-serif;
     font-size: 22px;
+    font-weight: 800;
     line-height: 1;
-    letter-spacing: 0;
+    letter-spacing: -1px;
 }
 
 .logo-wordmark {
@@ -483,7 +485,7 @@ button.wrong-choice { background: #b91c1c; color: white; }
     <div class="row">
         <button id="menuButton" aria-label="Toggle navigation" onclick="toggleMenu()">☰</button>
         <button type="button" class="logo" id="brandLogo" onclick="go('dashboard')" aria-label="akshats.ai dashboard">
-            <span id="brandInitial" class="logo-initial" aria-hidden="true">A</span>
+            <span id="brandInitial" class="logo-initial" aria-hidden="true">a.</span>
             <span class="logo-wordmark"><span id="brandName">akshats</span><span class="logo-suffix">.ai</span></span>
         </button>
     </div>
@@ -1275,7 +1277,7 @@ Simple interest = (Principal × Rate × Time) ÷ 100
 
         <h1>✦ <span id="brandAbout">akshats.ai</span></h1>
 
-        <p>Version 2.1.0</p>
+        <p>Version 2.1.1</p>
 
         <p>Your personal learning, coding, creativity and productivity workspace.</p>
 
