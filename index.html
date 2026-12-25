@@ -116,14 +116,52 @@ header {
 }
 
 .logo {
-    font-size: 25px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: clamp(18px, 3vw, 25px);
     font-weight: 900;
     letter-spacing: -1px;
-    cursor: pointer;
+    text-align: left;
 }
 
-.logo span {
+.logo-initial {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--brand-icon-text, #fff);
+    font-size: 22px;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+.logo-wordmark {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.logo-suffix {
     color: var(--accent);
+}
+
+header > .row:first-child {
+    flex: 1;
+    min-width: 0;
+    flex-wrap: nowrap;
+}
+
+header > .row:last-child {
+    flex-shrink: 0;
 }
 
 .layout {
@@ -433,7 +471,7 @@ button.wrong-choice { background: #b91c1c; color: white; }
 #storageWarning[hidden] { display: none; }
 </style>
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" href="./icon-192.png">
+<link id="brandFavicon" rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -444,9 +482,10 @@ button.wrong-choice { background: #b91c1c; color: white; }
 <header>
     <div class="row">
         <button id="menuButton" aria-label="Toggle navigation" onclick="toggleMenu()">☰</button>
-        <div class="logo" onclick="go('dashboard')">
-            ✦ akshats<span>.ai</span>
-        </div>
+        <button type="button" class="logo" id="brandLogo" onclick="go('dashboard')" aria-label="akshats.ai dashboard">
+            <span id="brandInitial" class="logo-initial" aria-hidden="true">A</span>
+            <span class="logo-wordmark"><span id="brandName">akshats</span><span class="logo-suffix">.ai</span></span>
+        </button>
     </div>
 
     <div class="row">
@@ -545,7 +584,7 @@ button.wrong-choice { background: #b91c1c; color: white; }
 
     <div class="panel">
 
-        <h2>🤖 akshats.ai Assistant</h2>
+        <h2>🤖 <span id="brandAssistant">akshats.ai</span> Assistant</h2>
 
         <p class="muted">
             Offline knowledge assistant. For unrestricted AI questions,
@@ -1075,7 +1114,7 @@ Simple interest = (Principal × Rate × Time) ÷ 100
         <h2>🎨 Theme Studio</h2>
 
         <p class="muted">
-            Make akshats.ai look exactly the way you want.
+            Make <span id="brandTheme">akshats.ai</span> look exactly the way you want.
             Changes are applied instantly.
         </p>
 
@@ -1170,7 +1209,7 @@ Simple interest = (Principal × Rate × Time) ÷ 100
         <h3>Live Preview</h3>
 
         <div class="hero">
-            <h2>✦ akshats.ai</h2>
+            <h2>✦ <span id="brandPreview">akshats.ai</span></h2>
             <p>Your theme is looking like this!</p>
             <button type="button" onclick="notify('Theme preview is active!')">Preview Button</button>
         </div>
@@ -1196,9 +1235,10 @@ Simple interest = (Principal × Rate × Time) ÷ 100
 
         <label>Your name</label>
 
-        <input id="profileName" placeholder="Your name">
+        <input id="profileName" placeholder="Your name" maxlength="60">
 
         <button onclick="saveProfile()">Save Profile</button>
+        <p class="muted">Your saved name personalizes the workspace name, logo and browser-tab icon on this device.</p>
 
         <h3>Data Management</h3>
 
@@ -1233,9 +1273,9 @@ Simple interest = (Principal × Rate × Time) ÷ 100
 
         <h2>❔ Help & About</h2>
 
-        <h1>✦ akshats.ai</h1>
+        <h1>✦ <span id="brandAbout">akshats.ai</span></h1>
 
-        <p>Version 2.0.1</p>
+        <p>Version 2.1.0</p>
 
         <p>Your personal learning, coding, creativity and productivity workspace.</p>
 
@@ -1272,7 +1312,7 @@ Simple interest = (Principal × Rate × Time) ÷ 100
         Online resources have their own privacy policies.
         Do not enter passwords or sensitive personal information.</p>
 
-        <h3>Created for Akshat</h3>
+        <h3>Workspace for <span id="brandForName">Akshat</span></h3>
 
         <p>Learn. Build. Create. Explore.</p>
 
@@ -1281,7 +1321,7 @@ Simple interest = (Principal × Rate × Time) ÷ 100
 </section>
 
 <footer>
-    ✦ akshats.ai © 2026 · Personal Learning Workspace
+    ✦ <span id="brandFooter">akshats.ai</span> © 2026 · Personal Learning Workspace
 </footer>
 
 </main>

@@ -1365,6 +1365,7 @@ function applyTheme() {
     $("fontSizeLabel").textContent = theme.size+"px";
     $("radiusLabel").textContent = theme.radius+"px";
     $("animationToggle").checked = theme.animations;
+    renderBranding(read("name","Akshat"));
 }
 
 function changeTheme(key,value) {
@@ -1446,19 +1447,63 @@ function uploadBackground(event) {
 
 applyTheme();
 
-// PROFILE
+// PROFILE & PERSONALIZED BRANDING
 
-function saveProfile() {
-    const name = $("profileName").value.trim() || "Akshat";
-
-    const saved = store("name",name);
-    $("profileName").value = name;
-    $("welcomeName").textContent = name;
-    $("settingsStatus").textContent = saved ? "Profile saved!" : "Profile changed for this session only.";
+function profileBrand(name) {
+    const display = String(name || "").trim().slice(0,60) || "Akshat";
+    // Unicode letters and numbers support names in different languages.
+    // The brand is a local display name, never a URL or new domain.
+    const clean = display.normalize("NFKC").toLowerCase()
+        .replace(/[^\p{L}\p{N}\p{M}]+/gu,"");
+    const base = Array.from(clean).slice(0,32).join("") || "akshat";
+    const stem = base.endsWith("s") ? base : base + "s";
+    const first = Array.from(display.normalize("NFKC")).find(c => /[\p{L}\p{N}]/u.test(c)) || "A";
+    const initial = Array.from(first.toUpperCase())[0];
+    return {display, stem, brand:stem+".ai", initial};
 }
 
-$("profileName").value = read("name","Akshat");
-$("welcomeName").textContent = read("name","Akshat");
+function renderBranding(name) {
+    const {display, stem, brand, initial} = profileBrand(name);
+    $("welcomeName").textContent = display;
+    $("brandInitial").textContent = initial;
+    $("brandName").textContent = stem;
+    $("brandLogo").setAttribute("aria-label",brand+" dashboard");
+    $("brandLogo").setAttribute("title",brand);
+    ["brandAssistant","brandTheme","brandPreview","brandAbout","brandFooter"].forEach(id => {
+        $(id).textContent = brand;
+    });
+    $("brandForName").textContent = display;
+    document.title = brand + " | Your Personal Intelligence Workspace";
+
+    // Personalize the browser favicon locally, without uploading the user's name.
+    // Only validated hex colors and a single alphanumeric character reach the SVG.
+    const accent = /^#[0-9a-f]{6}$/i.test(theme.accent) ? theme.accent : defaultTheme.accent;
+    const rgb = [1,3,5].map(i => parseInt(accent.slice(i,i+2),16)/255);
+    const luminance = rgb.map(c => c <= .04045 ? c/12.92 : ((c+.055)/1.055)**2.4)
+        .reduce((sum,c,i) => sum+c*[.2126,.7152,.0722][i],0);
+    const foreground = luminance > .179 ? "#101010" : "#ffffff";
+    document.documentElement.style.setProperty("--brand-icon-text",foreground);
+    const icon = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">' +
+        '<rect width="64" height="64" rx="15" fill="'+accent+'"/>' +
+        '<text x="32" y="45" text-anchor="middle" font-family="system-ui,sans-serif" font-size="38" font-weight="800" fill="'+foreground+'">'+initial+'</text></svg>';
+    $("brandFavicon").setAttribute("type","image/svg+xml");
+    $("brandFavicon").setAttribute("href","data:image/svg+xml,"+encodeURIComponent(icon));
+}
+
+function saveProfile() {
+    const {display:name} = profileBrand($("profileName").value);
+    const saved = store("name",name);
+    $("profileName").value = name;
+    renderBranding(name);
+    $("settingsStatus").textContent = saved ? "Profile and branding saved!" : "Profile changed for this session only.";
+}
+
+$("profileName").value = profileBrand(read("name","Akshat")).display;
+$("profileName").addEventListener("keydown",event => {
+    if (event.key === "Enter") saveProfile();
+});
+
+// Existing profile is already applied by applyTheme() above.
 
 // BACKUP
 
